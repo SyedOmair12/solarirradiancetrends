@@ -291,36 +291,17 @@ BASE_LAYOUT = dict(
     paper_bgcolor="#ffffff",
     plot_bgcolor="#ffffff",
     height=350,
-    margin=dict(
-        t=55,
-        b=30,
-        l=45,
-        r=20,
-    ),
-    font=dict(
-        color="#334155",
-        size=12,
-    ),
-    xaxis=dict(
-        showgrid=False,
-        linecolor="#cbd5e1",
-        automargin=True,
-    ),
-    yaxis=dict(
-        gridcolor="#f1f5f9",
-        zerolinecolor="#cbd5e1",
-        automargin=True,
+    margin=dict(t=55, b=30, l=45, r=20),
+    font=dict(color="#334155", size=12),
+    xaxis=dict(showgrid=False, linecolor="#cbd5e1", automargin=True),
+    yaxis=dict(gridcolor="#f1f5f9", zerolinecolor="#cbd5e1", automargin=True),
+    hoverlabel=dict(
+        bgcolor="#0f172a",
+        bordercolor="#334155",
+        font=dict(color="#f8fafc", size=13),
     ),
 )
 
-TOP_LEGEND = dict(
-    orientation="h",
-    yanchor="bottom",
-    y=1.05,
-    xanchor="left",
-    x=0,
-    bgcolor="rgba(255,255,255,0.9)",
-)
 
 
 # 7. Row 1: Cumulative Bill Savings vs Grid Cost
@@ -521,60 +502,43 @@ with col_b1:
         )
 
         fig_compare = go.Figure()
-
-        # Average Solar Generation
         fig_compare.add_trace(
             go.Bar(
                 x=monthly_df["month_name"],
                 y=monthly_df["avg_solar_kwh"],
                 name="Solar Made (kWh/day)",
                 marker_color="#d97706",
-                text=monthly_df["avg_solar_kwh"].map(
-                    lambda v: f"{v:.1f}"
-                ),
+                text=monthly_df["avg_solar_kwh"].map(lambda v: f"{v:.1f}"),
                 textposition="outside",
                 cliponaxis=False,
+                hovertemplate="Solar Made: <b>%{y:.1f} kWh/day</b><extra></extra>",
             )
         )
-
-        # Daily Home Usage
         fig_compare.add_trace(
             go.Bar(
                 x=monthly_df["month_name"],
                 y=monthly_df["home_use_kwh"],
                 name="Home Used (kWh/day)",
                 marker_color="#94a3b8",
-                text=monthly_df["home_use_kwh"].map(
-                    lambda v: f"{v:.0f}"
-                ),
+                text=monthly_df["home_use_kwh"].map(lambda v: f"{v:.0f}"),
                 textposition="outside",
                 cliponaxis=False,
+                hovertemplate="Home Used: <b>%{y:.1f} kWh/day</b><extra></extra>",
             )
         )
-
-        y_max_compare = (
-            max(
-                monthly_df["avg_solar_kwh"].max(),
-                daily_home_use,
-            )
-            * 1.28
-        )
-
+        y_max_compare = max(monthly_df["avg_solar_kwh"].max(), daily_home_use) * 1.28
         fig_compare.update_layout(
             **BASE_LAYOUT,
             barmode="group",
             bargap=0.25,
             bargroupgap=0.10,
+            hovermode="x unified",
             yaxis_title="kWh per Day",
             yaxis_range=[0, y_max_compare],
             legend=TOP_LEGEND,
         )
+        st.plotly_chart(fig_compare, use_container_width=True, config=PLOT_CONFIG)
 
-        st.plotly_chart(
-            fig_compare,
-            use_container_width=True,
-            config=PLOT_CONFIG,
-        )
 
 
 # Chart 4: Monthly Dollar Savings
