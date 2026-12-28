@@ -1,8 +1,9 @@
 # ☀️ SolarPulse AU: Viewbank Solar Savings & Analytics
 
-[![Open in Streamlit](https://streamlit.io)](https://streamlit.app)
+[![Streamlit App](https://shields.io)](https://streamlit.app)
 
 > **Live Interactive Dashboard:** [Launch SolarPulse AU](https://streamlit.app)
+
 
 ## What This Project Does
 An end-to-end Australian solar analytics pipeline built on Bureau of Meteorology (BoM) weather and solar exposure data for Viewbank, VIC (`086068`):
