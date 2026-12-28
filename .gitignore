@@ -1,1 +1,3 @@
+# Ignore raw CSVs, but allow processed CleanData CSVs for the deployed app
 *.csv
+!CleanData/*.csv
