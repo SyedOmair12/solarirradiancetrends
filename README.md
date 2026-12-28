@@ -1,6 +1,6 @@
 # ☀️ SolarPulse : Viewbank Solar Savings & Analytics
 
-> **Live Interactive Dashboard:** [Launch SolarPulse](https://streamlit.app)
+> **Live Interactive Dashboard:** [Launch SolarPulse](https://solarirradiancetrends.streamlit.app/)
 
 
 ## What This Project Does
