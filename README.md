@@ -1,8 +1,6 @@
-# ☀️ SolarPulse AU: Viewbank Solar Savings & Analytics
+# ☀️ SolarPulse : Viewbank Solar Savings & Analytics
 
-[![Streamlit App](https://shields.io)](https://streamlit.app)
-
-> **Live Interactive Dashboard:** [Launch SolarPulse AU](https://streamlit.app)
+> **Live Interactive Dashboard:** [Launch SolarPulse](https://streamlit.app)
 
 
 ## What This Project Does
