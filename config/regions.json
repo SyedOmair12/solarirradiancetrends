@@ -1,0 +1,20 @@
+{
+  "regions": {
+    "viewbank": {
+      "region_id": "viewbank",
+      "region_name": "Viewbank",
+      "station_id": "086068",
+      "timezone": "Australia/Melbourne",
+      "default_capacity_kw": 6.6,
+      "enabled": true
+    },
+    "melbourne_cbd": {
+      "region_id": "melbourne_cbd",
+      "region_name": "Melbourne CBD",
+      "station_id": "086071",
+      "timezone": "Australia/Melbourne",
+      "default_capacity_kw": 6.6,
+      "enabled": false
+    }
+  }
+}
