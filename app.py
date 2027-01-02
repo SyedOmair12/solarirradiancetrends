@@ -6,6 +6,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 # 1. Page Configuration
+#Sets the page title, icon, and layout for the Streamlit app.
 st.set_page_config(
     page_title="SolarPulse AU | Home Solar & Savings",
     page_icon="☀️",
