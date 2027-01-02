@@ -8,7 +8,7 @@ from typing import Optional
 import pandas as pd
 from pydantic import ValidationError
 
-from src.schemas import CORE_WEATHER_COLS, SCHEMA_MAP, DailySolarWeatherRecord
+from schemas import CORE_WEATHER_COLS, SCHEMA_MAP, DailySolarWeatherRecord
 
 # Anchor relative to this file (src/pipeline.py -> repo root) so imports/paths work
 # even if a notebook or script is launched from a subfolder like Models/.
