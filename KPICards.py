@@ -45,7 +45,7 @@ class KpiCards:
         pct = (covered_days / len(df) * 100) if len(df) else 0.0
         return KpiCardData(
             title="100% Solar-Covered Days",
-            value=f"{covered_days} / {len(df)} days",
+            value=f"{covered_days}/{len(df)} days",
             subtitle=f"🏠 {pct:.0f}% beat home use",
             accent="#2563eb",
             bg_tint="#dbeafe",
@@ -63,6 +63,25 @@ class KpiCards:
             accent="#7c3aed",
             bg_tint="#ede9fe",
             icon="📅",
+        )
+
+    def grid_offset_card(self, df: pd.DataFrame) -> KpiCardData:
+            total_solar_kwh = df["power_generated_kwh"].sum()
+            total_home_kwh = df["home_use_kwh"].sum()
+            offset_pct = (total_solar_kwh / total_home_kwh * 100) if total_home_kwh else 0.0
+            net_delta_kwh = total_solar_kwh - total_home_kwh
+            delta_label = (
+                f"+{net_delta_kwh:,.0f} kWh surplus"
+                if net_delta_kwh >= 0
+                else f"{net_delta_kwh:,.0f} kWh from grid"
+        )
+            return KpiCardData(
+            title="Grid Offset %",
+            value=f"{offset_pct:.0f}%",
+            subtitle=f"⚡ {delta_label}",
+            accent="#0891b2",
+            bg_tint="#cffafe",
+            icon="🔌",
         )
 
     def render_html(self, card: KpiCardData) -> str:

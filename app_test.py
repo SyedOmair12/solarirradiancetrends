@@ -31,58 +31,60 @@ st.markdown(
     background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
-    padding: 18px 20px;
+    padding: 16px 18px;
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     height: 100%;
-    min-height: 176px;
+    min-height: 184px;
     min-width: 0;
     overflow: hidden;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    }
-    .kpi-value {
-    font-size: clamp(1.25rem, 1.55vw, 1.85rem);
+}
+    .kpi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 8px;
+    min-height: 54px;
+    margin-bottom: 8px;
+}
+.kpi-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.kpi-icon {
+    font-size: 1rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+.kpi-value {
+    font-size: clamp(1.1rem, 1.35vw, 1.65rem);
     font-weight: 800;
     color: #0f172a;
     line-height: 1.15;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 12px;
-     }
-    .kpi-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 10px;
-        min-height: 42px;
-        margin-bottom: 10px;
-    }
-    .kpi-title {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: #475569;
-        text-transform: uppercase;
-        letter-spacing: 0.03em;
-        line-height: 1.25;
-    }
-    .kpi-icon {
-        font-size: 1.1rem;
-        padding: 4px 9px;
-        border-radius: 8px;
-        flex-shrink: 0;
-    }
-    
-    .kpi-pill {
-        align-self: flex-start;
-        font-size: 0.82rem;
-        font-weight: 700;
-        padding: 4px 10px;
-        border-radius: 999px;
-        white-space: nowrap;
-    }
+    margin-bottom: 10px;
+}
+.kpi-pill {
+    align-self: flex-start;
+    max-width: 100%;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 12px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
@@ -296,7 +298,7 @@ from KPICards import KpiCards
 
 kpi_cards = KpiCards()
 
-c1, c2, c3, c4 = st.columns(4, gap="medium")
+c1, c2, c3, c4, c5 = st.columns(5, gap="medium")
 
 with c1:
     st.markdown(
@@ -316,6 +318,11 @@ with c3:
 with c4:
     st.markdown(
         kpi_cards.render_html(kpi_cards.best_month_card(filtered_df)),
+        unsafe_allow_html=True,
+    )
+with c5:
+    st.markdown(
+        kpi_cards.render_html(kpi_cards.grid_offset_card(filtered_df)),
         unsafe_allow_html=True,
     )
 
